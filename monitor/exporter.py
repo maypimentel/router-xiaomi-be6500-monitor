@@ -50,8 +50,9 @@ def collect(c: MiWifiClient) -> None:
     pol = mw.get("policy", {})
     mw_enabled.set(int(mw.get("enable", 0)))
     mw_mode.set(int(pol.get("mode", 0)))
+    current_wans = (pol.get("currwan") or "").split()
     for key, name in WANS.items():
-        mw_current.labels(name).set(1 if pol.get("currwan") == key else 0)
+        mw_current.labels(name).set(1 if key in current_wans else 0)
     mw_weight.labels("WAN1").set(float(pol.get("weight1") or 0))
     mw_weight.labels("WAN2").set(float(pol.get("weight2") or 0))
     mw_bw.labels("WAN1").set(float(pol.get("bandwidth_wan1") or 0))

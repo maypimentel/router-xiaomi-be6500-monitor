@@ -97,10 +97,10 @@
        "type": "value",
        "options": {
         "0": {
-         "text": "DOWN"
+         "text": "NOT SELECTED"
         },
         "1": {
-         "text": "UP"
+         "text": "ACTIVE"
         }
        }
       }
@@ -109,7 +109,7 @@
       "mode": "absolute",
       "steps": [
        {
-        "color": "red",
+        "color": "gray",
         "value": null
        },
        {
@@ -301,12 +301,8 @@
       "mode": "absolute",
       "steps": [
        {
-        "color": "red",
+        "color": "gray",
         "value": null
-       },
-       {
-        "color": "green",
-        "value": 1
        }
       ]
      }

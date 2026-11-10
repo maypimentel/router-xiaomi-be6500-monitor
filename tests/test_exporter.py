@@ -26,6 +26,13 @@ def test_collect_multiwan(fake_router, metric):
     assert metric("router_wan_ipv6_up") == 1
 
 
+def test_collect_multiwan_load_balancing(fake_router, router_routes, metric):
+    router_routes["api/misystem/get_ps_service?service=multiwan"]["multiwan"]["policy"]["currwan"] = "wan_2 wan"
+    exporter.collect(fake_router)
+    assert metric("router_multiwan_current_wan", wan="WAN1") == 1
+    assert metric("router_multiwan_current_wan", wan="WAN2") == 1
+
+
 def test_collect_wan_connected(fake_router, metric):
     exporter.collect(fake_router)
 
